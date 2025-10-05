@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://DefaultNamespace" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="http://DefaultNamespace" xmlns:intf="http://DefaultNamespace" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:p="http://schemas.xmlsoap.org/wsdl/http/">
+<!--WSDL created by Apache Axis version: 1.3
+Built on Oct 05, 2005 (05:23:37 EDT)-->
+ <wsdl:types>
+  <schema targetNamespace="http://DefaultNamespace" xmlns="http://www.w3.org/2001/XMLSchema">
+  	<element name="saludo" type="string">
+  		<complexType>
+  			<sequence>
+  				<element name="params" type="xsd:string" />
+  			</sequence>
+  		</complexType>
+  	</element>
+  	<element name="saludoResponse" type="string">
+  		<complexType>
+  			<sequence>
+  				<element name="saludoReturn" type="xsd:string" />
+  			</sequence>
+  		</complexType>
+  	</element>
+  </schema>
+ </wsdl:types>
+
+   <wsdl:message name="saludoResponse">
+
+      <wsdl:part element="impl:saludoResponse" name="parameters"/>
+
+   </wsdl:message>
+
+   <wsdl:message name="saludoRequest">
+
+      <wsdl:part element="impl:saludo" name="parameters"/>
+
+   </wsdl:message>
+
+   <wsdl:portType name="SaludoServicio">
+
+      <wsdl:operation name="saludo">
+
+         <wsdl:input message="impl:saludoRequest" name="saludoRequest"/>
+
+         <wsdl:output message="impl:saludoResponse" name="saludoResponse"/>
+
+      </wsdl:operation>
+
+   </wsdl:portType>
+
+   <wsdl:binding name="SaludoServicioSoapBinding"
+   	type="impl:SaludoServicio">
+
+
+   	<wsdlsoap:binding style="document"
+   		transport="http://schemas.xmlsoap.org/soap/http" />
+   	<wsdl:operation name="saludo">
+
+
+   		<wsdlsoap:operation
+   			soapAction="http://DefaultNamespace/saludo" />
+   		<wsdl:input name="saludoRequest">
+
+
+   			<wsdlsoap:body use="literal" />
+   		</wsdl:input>
+
+   		<wsdl:output name="saludoResponse">
+
+
+   			<wsdlsoap:body use="literal" />
+   		</wsdl:output>
+
+   	</wsdl:operation>
+
+   </wsdl:binding>
+
+   <wsdl:service name="SaludoServicioService">
+      <wsdl:documentation>ACCEDER A EL POR MEDIO DE LA  DIRECCION HTTP://LOCALHOST</wsdl:documentation>
+
+      <wsdl:port binding="impl:SaludoServicioSoapBinding" name="SaludoServicio">
+
+         <wsdlsoap:address location="http://localhost:8080/WsPrueba/services/SaludoServicio"/>
+
+      </wsdl:port>
+
+   </wsdl:service>
+
+</wsdl:definitions>
